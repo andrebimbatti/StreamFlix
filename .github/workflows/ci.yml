@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    name: Testes (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Testes
+        run: npm test
+
+  docker:
+    name: Imagem Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar a imagem
+        run: docker build -t streamflix:ci .
+
+      - name: Subir o container e checar a saúde
+        run: |
+          docker run -d --name streamflix -p 5000:5000 -e SCAN_ON_START=false streamflix:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:5000/api/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs streamflix
+          exit 1

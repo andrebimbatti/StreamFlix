@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/andrebimbatti/StreamFlix/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/andrebimbatti/StreamFlix/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Node.js 22.13+" src="https://img.shields.io/badge/Node.js-22.13%2B-22D3B6?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-pronto-7C5CFF?style=flat-square&logo=docker&logoColor=white">
   <img alt="Sem build" src="https://img.shields.io/badge/front--end-sem%20build-FFB547?style=flat-square">
@@ -214,6 +215,7 @@ src/
 └── db.js         SQLite (node:sqlite)
 public/           front-end em JavaScript puro, sem build
 scripts/          importação do progresso antigo e geração de certificados HTTPS
+test/             testes automáticos (npm test): varredura, caminhos e progresso
 docs/brand/       logo, ícone 3D e o script do Blender que gera o banner
 ```
 
@@ -231,6 +233,32 @@ docs/brand/       logo, ícone 3D e o script do Blender que gera o banner
 - Só os arquivos que estão no catálogo de um curso são servidos. Não há como baixar arquivos arbitrários pelo navegador.
 - Tudo roda localmente, sem telemetria e sem dependências de serviços externos.
 - Se for expor na rede, defina `AUTH_USER` e `AUTH_PASS`.
+
+## 🧭 Decisões técnicas
+
+| Decisão | Por quê |
+|---|---|
+| Reescrever em Node.js (a 1ª versão era Python/Flask) | Um processo só, com streaming nativo por `Range` no Express e fácil de empacotar em Docker. A versão antiga dependia de uma pasta `media/` fixa; a nova aponta para qualquer pasta do PC. |
+| SQLite embutido no Node (`node:sqlite`) | Sem dependências nativas para compilar: `npm install` instala só o Express. Perfis e progresso ficam num único arquivo, fácil de guardar num volume Docker. |
+| Front-end em JS puro, sem build | São poucas telas. Sem framework nem bundler o app abre rápido no celular e qualquer pessoa roda com `npm start`. |
+| Converter com ffmpeg só o que o navegador não toca | `.mp4`/`.webm` tocam direto. Se o vídeo já é H.264 só troca o contêiner (segundos, sem perda); senão recodifica uma vez, adianta as próximas aulas e guarda em cache com limite (`CACHE_MAX_GB`). |
+| Concluir a aula aos 92% | Créditos e encerramentos não deviam impedir a aula de contar como assistida (`COMPLETE_RATIO` em `src/progress.js`). |
+| Rótulos de unidade (`D:` ⇄ `/host/d`) | No Docker o container vê `/host/d`, mas o banco guarda `D:/...`. Assim o mesmo banco funciona com e sem Docker (`src/roots.js`). |
+| Pastas somente leitura e só servir o que está no catálogo | O app aponta para pastas pessoais: montagem `:ro` no Docker e nenhuma rota que entregue arquivo fora de um curso cadastrado. Senha opcional com comparação em tempo constante (`crypto.timingSafeEqual`). |
+| PWA + HTTPS com autoridade certificadora local | Instalar como app no Android exige HTTPS. Uma CA própria com `nameConstraints` (só vale para os nomes e IPs da rede de casa) resolve sem expor nada à internet. |
+
+## 🤝 Como foi desenvolvido
+
+**O problema:** eu tinha uma versão em Python/Flask (StreamFlix Local) para assistir aos meus cursos baixados, mas ela dependia de uma pasta fixa e não era boa no celular. Eu queria algo com cara de streaming, que lembrasse onde parei e funcionasse no PC, no celular e na TV.
+
+**Meu papel:**
+- **Requisitos e produto:** defini que o app deveria rodar em Node + Docker, apontar pastas em qualquer lugar do PC, ser responsivo desde o início e ter perfis por pessoa da casa.
+- **Identidade visual:** a marca, a paleta (violeta, menta e âmbar, sem vermelho, para ter identidade própria) e o banner/ícone 3D renderizados no Blender vêm da minha experiência como designer gráfico.
+- **Testes de verdade:** usei o app com a minha biblioteca real de cursos (~111 GB), no PC e no celular pela rede local.
+- **Correções:** cursos organizados com "uma pasta por aula" e materiais em `extra/` não eram reconhecidos. Reportei o caso e daí nasceu a regra de pastas-irmãs com um vídeo virarem aulas e a exibição dos materiais de apoio.
+- **Migração:** pedi a importação do `progress.json` da versão antiga para não perder o progresso.
+
+Implementado com auxílio do **Claude Code**: a IA escreveu a maior parte do código a partir das minhas especificações, e a coautoria aparece no histórico de commits. Cada mudança foi validada com uso real e por testes automáticos (`npm test`, também no CI, que ainda gera e sobe a imagem Docker).
 
 ## 📄 Licença
 
