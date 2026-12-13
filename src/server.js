@@ -17,15 +17,15 @@ const TLS = !!(TLS_CERT && TLS_KEY);
 
 // Certificado da autoridade local (público): precisa abrir por http, antes do celular confiar no https.
 if (CA_CERT) {
-  app.get('/trilha-ca.crt', (req, res) => {
-    res.type('application/x-x509-ca-cert').attachment('trilha-ca.crt').sendFile(path.resolve(CA_CERT));
+  app.get('/streamflix-ca.crt', (req, res) => {
+    res.type('application/x-x509-ca-cert').attachment('streamflix-ca.crt').sendFile(path.resolve(CA_CERT));
   });
 }
 app.get('/api/info', (req, res) => res.json({ https: TLS, ca: !!CA_CERT, secure: !!req.socket.encrypted }));
 
 if (TLS && HTTPS_REDIRECT) {
   app.use((req, res, next) => {
-    if (req.socket.encrypted || req.path === '/api/health' || req.path === '/api/info' || req.path === '/trilha-ca.crt') return next();
+    if (req.socket.encrypted || req.path === '/api/health' || req.path === '/api/info' || req.path === '/streamflix-ca.crt') return next();
     const host = (req.headers.host || '').replace(/:\d+$/, '');
     if (host === 'localhost' || host === '127.0.0.1') return next();
     const port = Number(process.env.HTTPS_PUBLIC_PORT) || 443;
@@ -47,7 +47,7 @@ if (AUTH_USER) {
       const [user, ...rest] = Buffer.from(value, 'base64').toString('utf8').split(':');
       if (same(user, AUTH_USER) && same(rest.join(':'), AUTH_PASS)) return next();
     }
-    res.set('WWW-Authenticate', 'Basic realm="Trilha", charset="UTF-8"').status(401).send('Autenticação necessária.');
+    res.set('WWW-Authenticate', 'Basic realm="StreamFlix", charset="UTF-8"').status(401).send('Autenticação necessária.');
   });
 }
 
@@ -292,7 +292,7 @@ if (TLS) {
 }
 
 app.listen(PORT, HOST, () => {
-  console.log(`\n  ▶ Trilha rodando em http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+  console.log(`\n  ▶ StreamFlix rodando em http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   if (HOST === '0.0.0.0' && !fs.existsSync('/.dockerenv')) {
     const lan = Object.values(os.networkInterfaces())
       .flat()

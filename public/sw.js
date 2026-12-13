@@ -1,7 +1,7 @@
-// Service worker da Trilha: deixa o app instalável e abre a interface rápido.
+// Service worker do StreamFlix: deixa o app instalável e abre a interface rápido.
 // Vídeos e API nunca são guardados em cache (vídeos usam Range e são enormes;
 // o progresso precisa ser sempre o do servidor).
-const CACHE = 'trilha-shell-v1';
+const CACHE = 'streamflix-shell-v2';
 const SHELL = [
   '/',
   '/style.css',
@@ -27,7 +27,7 @@ self.addEventListener('activate', (event) => {
 });
 
 const offline = () =>
-  new Response(JSON.stringify({ error: 'Sem conexão com o servidor da Trilha. O PC está ligado?' }), {
+  new Response(JSON.stringify({ error: 'Sem conexão com o servidor do StreamFlix. O PC está ligado?' }), {
     status: 503,
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });

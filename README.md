@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/brand/banner.png" alt="Trilha — seus cursos, seu ritmo." width="100%">
+  <img src="docs/brand/banner.png" alt="StreamFlix — seus cursos, seu ritmo." width="100%">
 </p>
 
 <p align="center">
   <b>Seu streaming de cursos local.</b><br>
-  Aponte uma pasta do seu PC, a Trilha organiza as aulas em módulos e lembra exatamente onde você parou — no computador, no celular ou na TV.
+  Aponte uma pasta do seu PC, o StreamFlix organiza as aulas em módulos e lembra exatamente onde você parou — no computador, no celular ou na TV.
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 - **Perfis**: cada pessoa da casa tem o próprio progresso.
 - **Player completo**: próxima aula automática com contagem regressiva, velocidade de 0,75× a 2,5× e atalhos de teclado.
 - **Legendas**: arquivos `.srt`/`.vtt` ao lado do vídeo são ligados sozinhos (`aula.srt`, `aula.pt-BR.srt`, `aula_en.srt`...) e já aparecem ativados.
-- **Materiais de apoio**: PDFs, textos, áudios e `.zip` das pastas do curso aparecem junto da aula ou do módulo. Textos abrem dentro da Trilha e áudios tocam com um clique.
+- **Materiais de apoio**: PDFs, textos, áudios e `.zip` das pastas do curso aparecem junto da aula ou do módulo. Textos abrem dentro do StreamFlix e áudios tocam com um clique.
 - **Todos os formatos de vídeo**: `.ts`, `.avi`, `.wmv`, `.mkv` e outros são convertidos automaticamente com o ffmpeg.
 - **Capas**: usa `capa.jpg` / `cover.png` / `folder.jpg` da pasta ou gera uma capa colorida automaticamente.
 - **Instalável como app (PWA)**: abre em janela própria, com ícone na área de trabalho ou na tela inicial do celular.
@@ -45,7 +45,7 @@
 </table>
 
 <p align="center">
-  <img src="docs/screenshots/mobile.png" alt="Trilha no celular: início, curso e player" width="100%">
+  <img src="docs/screenshots/mobile.png" alt="StreamFlix no celular: início, curso e player" width="100%">
 </p>
 
 ## 🚀 Instalação
@@ -62,13 +62,13 @@ O ffmpeg já vem dentro da imagem.
    cd StreamFlix
    ```
 
-2. **Diga onde ficam seus cursos.** Abra o [`docker-compose.yml`](docker-compose.yml) e ajuste as unidades (ou pastas) que a Trilha pode enxergar. O padrão mostra `C:` e `D:`:
+2. **Diga onde ficam seus cursos.** Abra o [`docker-compose.yml`](docker-compose.yml) e ajuste as unidades (ou pastas) que o StreamFlix pode enxergar. O padrão mostra `C:` e `D:`:
 
    ```yaml
    environment:
      BROWSE_ROOTS: "C:=/host/c;D:=/host/d"   # rótulo=caminho dentro do container
    volumes:
-     - trilha-data:/data
+     - streamflix-data:/data
      - C:/:/host/c:ro                          # :ro = somente leitura
      - D:/:/host/d:ro
    ```
@@ -88,10 +88,10 @@ O ffmpeg já vem dentro da imagem.
 5. **No celular**, na mesma rede Wi-Fi: abra `http://IP-DO-SEU-PC:5000`. O IP aparece com `ipconfig` (Windows) ou `ip a` (Linux).
    > Se não abrir, libere a porta 5000 no firewall do PC para a rede privada.
 
-Para atualizar depois: `git pull` e `docker compose up -d --build` (perfis e progresso ficam guardados no volume `trilha-data`).
+Para atualizar depois: `git pull` e `docker compose up -d --build` (perfis e progresso ficam guardados no volume `streamflix-data`).
 Para parar: `docker compose down`.
 
-> **Por que montar as unidades?** Um container só enxerga as pastas que você montar nele. Ao montar `D:\` como `/host/d` e dar a ela o rótulo `D:`, a Trilha mostra e guarda os caminhos como `D:/Cursos/...`, igualzinho ao Windows. Assim o mesmo banco funciona com ou sem Docker.
+> **Por que montar as unidades?** Um container só enxerga as pastas que você montar nele. Ao montar `D:\` como `/host/d` e dar a ela o rótulo `D:`, o StreamFlix mostra e guarda os caminhos como `D:/Cursos/...`, igualzinho ao Windows. Assim o mesmo banco funciona com ou sem Docker.
 >
 > No Linux/macOS: `BROWSE_ROOTS: "Cursos=/host/cursos"` e `- /home/voce/Cursos:/host/cursos:ro`.
 
@@ -108,13 +108,13 @@ npm install
 npm start
 ```
 
-Abra **http://localhost:5000**. Aqui a Trilha enxerga todas as unidades do PC, sem precisar configurar nada.
+Abra **http://localhost:5000**. Aqui o StreamFlix enxerga todas as unidades do PC, sem precisar configurar nada.
 
 No Windows, basta dar dois cliques em **`iniciar.bat`**: ele instala o que falta, libera o acesso pela rede local e mostra no terminal o endereço para abrir no celular.
 
 ## 📲 Instalar como aplicativo
 
-A Trilha é um PWA: dá para instalar e abrir como um app, sem barra do navegador.
+O StreamFlix é um PWA: dá para instalar e abrir como um app, sem barra do navegador.
 
 | Onde | Como |
 |------|------|
@@ -126,7 +126,7 @@ O passo a passo também aparece em **Ajustes → Instalar como aplicativo**.
 
 ### HTTPS na rede de casa (opcional, só para instalar no Android)
 
-> **Não é obrigatório.** A Trilha funciona normalmente no celular sem nada disso: basta abrir no navegador o IP do seu PC com a porta do app, por exemplo **`http://192.168.0.10:5000`**, na mesma rede Wi-Fi. Você assiste, salva progresso e usa tudo igual.
+> **Não é obrigatório.** O StreamFlix funciona normalmente no celular sem nada disso: basta abrir no navegador o IP do seu PC com a porta do app, por exemplo **`http://192.168.0.10:5000`**, na mesma rede Wi-Fi. Você assiste, salva progresso e usa tudo igual.
 > O HTTPS só serve para aparecer a opção **Instalar app** no Android (ícone na tela inicial e janela própria). Se quiser só um atalho, o menu ⋮ → **Adicionar à tela inicial** do Chrome também funciona sem HTTPS (abre como uma aba do navegador).
 
 Os navegadores só permitem instalar apps a partir de `https://` ou `localhost`. Pelo IP da rede (`http://192.168.x.x`) o Android não oferece a instalação. A solução é criar uma pequena autoridade certificadora (CA) só sua:
@@ -134,24 +134,24 @@ Os navegadores só permitem instalar apps a partir de `https://` ou `localhost`.
 1. **Gere os certificados** com o IP do PC (e, se quiser, um nome da rede). No Windows, rode no **Git Bash**, que já traz o `openssl`:
 
    ```bash
-   bash scripts/gerar-certificados.sh 192.168.0.10 trilha.lan
+   bash scripts/gerar-certificados.sh 192.168.0.10 streamflix.lan
    ```
 
    Os arquivos vão para `certs/`, que não vai para o git. A CA criada **só vale para esses nomes/IPs**: mesmo instalada no celular, ela não serve para outros sites.
 
 2. **Ligue o HTTPS** no `docker-compose.yml`: descomente a porta `443:5443`, as variáveis `TLS_CERT`, `TLS_KEY`, `CA_CERT` e `HTTPS_REDIRECT` e o volume `./certs/public:/certs:ro`. Depois rode `docker compose up -d`.
 
-3. **No celular**, abra `http://IP-DO-PC:5000/trilha-ca.crt` para baixar o certificado e instale como certificado de CA:
+3. **No celular**, abra `http://IP-DO-PC:5000/streamflix-ca.crt` para baixar o certificado e instale como certificado de CA:
    - **Android:** Configurações → Segurança e privacidade → Mais configurações → Criptografia e credenciais → Instalar certificado → **Certificado de CA**.
-   - **iPhone:** abra o arquivo → Ajustes → Perfil Transferido → Instalar; depois Ajustes → Geral → Sobre → Ajustes de Confiança de Certificado → ative "Trilha".
+   - **iPhone:** abra o arquivo → Ajustes → Perfil Transferido → Instalar; depois Ajustes → Geral → Sobre → Ajustes de Confiança de Certificado → ative "StreamFlix".
 
 4. Abra **`https://IP-DO-PC`** e toque em **Instalar app**.
 
-O passo a passo com os links certos também aparece em **Ajustes**, quando você abre a Trilha pelo `http://` no celular.
+O passo a passo com os links certos também aparece em **Ajustes**, quando você abre o StreamFlix pelo `http://` no celular.
 
 > Se o IP do PC mudar, rode o script de novo (e reinstale o certificado no celular). Vale fixar o IP do PC no roteador (reserva de DHCP).
 
-## 📁 Como a Trilha lê as pastas
+## 📁 Como o StreamFlix lê as pastas
 
 ```
 Fotografia do Zero/               ← curso
@@ -174,7 +174,7 @@ Fotografia do Zero/               ← curso
   - Arquivos `.ts` de código TypeScript são reconhecidos pelo conteúdo e aparecem como material, não como aula.
   - Sem Docker, é preciso ter o [ffmpeg](https://ffmpeg.org) no PATH. A imagem Docker já inclui.
 - Vídeos soltos na raiz do curso ficam no módulo **Aulas iniciais**.
-- Se você renomear ou adicionar aulas, use **Reescanear** no menu do curso ou em *Ajustes*. Ao iniciar, a Trilha também relê tudo.
+- Se você renomear ou adicionar aulas, use **Reescanear** no menu do curso ou em *Ajustes*. Ao iniciar, o StreamFlix também relê tudo.
 
 ## ⚙️ Configuração
 
@@ -182,14 +182,14 @@ Fotografia do Zero/               ← curso
 |-----------------|--------------------------------|----------------|
 | `PORT`          | `5000`                         | Porta do servidor. |
 | `HOST`          | `127.0.0.1` (`0.0.0.0` no Docker) | Interface de rede. `0.0.0.0` libera o acesso pela rede local. |
-| `DATA_DIR`      | `./data` (`/data` no Docker)   | Onde fica o banco `trilha.db` (perfis e progresso). |
+| `DATA_DIR`      | `./data` (`/data` no Docker)   | Onde fica o banco `streamflix.db` (perfis e progresso). |
 | `BROWSE_ROOTS`  | letras de unidade no Windows, `/` no Linux | Unidades visíveis no navegador de pastas: `rótulo=caminho;...` |
 | `AUTH_USER` / `AUTH_PASS` | vazio                | Liga a autenticação básica (recomendado se abrir para a rede). |
 | `SCAN_ON_START` | `true`                         | Relê as pastas ao iniciar. |
 | `CACHE_MAX_GB`  | `50`                           | Espaço máximo dos vídeos convertidos (os mais antigos saem primeiro). |
 | `FFMPEG` / `FFPROBE` | `ffmpeg` / `ffprobe`      | Caminho dos executáveis, se não estiverem no PATH. |
 | `TLS_CERT` / `TLS_KEY` | vazio                   | Caminhos do certificado e da chave: liga o HTTPS. |
-| `CA_CERT`       | vazio                          | Certificado da CA local, oferecido em `/trilha-ca.crt` para instalar no celular. |
+| `CA_CERT`       | vazio                          | Certificado da CA local, oferecido em `/streamflix-ca.crt` para instalar no celular. |
 | `HTTPS_PORT`    | `5443`                         | Porta interna do HTTPS. |
 | `HTTPS_REDIRECT`| `true`                         | Com HTTPS ligado, redireciona `http://` → `https://`. |
 | `HTTPS_PUBLIC_PORT` | `443`                      | Porta HTTPS usada no redirecionamento, se você mapear outra. |
@@ -227,7 +227,7 @@ docs/brand/       logo, ícone 3D e o script do Blender que gera o banner
 
 ## 🔒 Privacidade e segurança
 
-- A Trilha **nunca altera** suas pastas. No Docker elas são montadas como somente leitura.
+- O StreamFlix **nunca altera** suas pastas. No Docker elas são montadas como somente leitura.
 - Só os arquivos que estão no catálogo de um curso são servidos. Não há como baixar arquivos arbitrários pelo navegador.
 - Tudo roda localmente, sem telemetria e sem dependências de serviços externos.
 - Se for expor na rede, defina `AUTH_USER` e `AUTH_PASS`.

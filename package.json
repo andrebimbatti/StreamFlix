@@ -1,7 +1,7 @@
 {
-  "name": "trilha",
+  "name": "streamflix",
   "version": "1.0.0",
-  "description": "Trilha — seu streaming de cursos local. Aponte uma pasta do seu PC e assista suas aulas com progresso salvo.",
+  "description": "StreamFlix — seu streaming de cursos local. Aponte uma pasta do seu PC e assista suas aulas com progresso salvo.",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

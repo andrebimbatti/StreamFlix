@@ -1,7 +1,7 @@
 // Importa o progress.json da versão antiga (Python/Flask).
 // Uso:  npm run import-progress -- caminho/para/progress.json [id-do-perfil]
-// No Docker: docker compose cp progress.json trilha:/tmp/p.json
-//            docker compose exec trilha node scripts/import-progress.js /tmp/p.json
+// No Docker: docker compose cp progress.json streamflix:/tmp/p.json
+//            docker compose exec streamflix node scripts/import-progress.js /tmp/p.json
 // (Também dá para importar pela interface: Ajustes → Importar progress.json.)
 import fs from 'node:fs';
 import { db } from '../src/db.js';

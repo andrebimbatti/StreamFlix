@@ -16,7 +16,7 @@ export const AUTH_PASS = process.env.AUTH_PASS || '';
 // HTTPS opcional (necessário para instalar como app no Android e em outros aparelhos da rede).
 export const TLS_CERT = process.env.TLS_CERT || '';
 export const TLS_KEY = process.env.TLS_KEY || '';
-// Certificado da autoridade local, oferecido em /trilha-ca.crt para instalar no celular.
+// Certificado da autoridade local, oferecido em /streamflix-ca.crt para instalar no celular.
 export const CA_CERT = process.env.CA_CERT || '';
 export const HTTPS_PORT = Number(process.env.HTTPS_PORT) || 5443;
 // Com HTTPS ligado, redireciona http → https (exceto localhost, que já é "seguro" para o navegador).

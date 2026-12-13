@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Trilha — seus cursos, seu ritmo",
-  "short_name": "Trilha",
+  "name": "StreamFlix — seus cursos, seu ritmo",
+  "short_name": "StreamFlix",
   "description": "Seu streaming de cursos local: aulas organizadas em módulos e progresso salvo.",
   "lang": "pt-BR",
   "dir": "ltr",
@@ -20,7 +20,7 @@
   ],
   "screenshots": [
     { "src": "/assets/screens/wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Seus cursos e o que continuar assistindo" },
-    { "src": "/assets/screens/narrow.jpg", "sizes": "520x1039", "type": "image/jpeg", "form_factor": "narrow", "label": "Trilha no celular" }
+    { "src": "/assets/screens/narrow.jpg", "sizes": "520x1039", "type": "image/jpeg", "form_factor": "narrow", "label": "StreamFlix no celular" }
   ],
   "shortcuts": [
     { "name": "Ajustes", "url": "/#/ajustes", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] }

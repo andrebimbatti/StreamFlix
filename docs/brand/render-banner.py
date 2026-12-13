@@ -1,4 +1,4 @@
-"""Renderiza o banner 3D da marca Trilha (1280x640) e o ícone 3D (1024x1024).
+"""Renderiza o banner 3D da marca StreamFlix (1280x640) e o ícone 3D (1024x1024).
 Uso: blender -b --factory-startup --python banner.py -- <pasta_saida>
 """
 import bpy, math, sys, os
@@ -278,7 +278,7 @@ def backdrop(w, h):
 
 
 def trail(x0, x1, y, n, z=0.0):
-    """A "trilha": pontos que vão do violeta ao menta e terminam em âmbar."""
+    """A trilha de pontos que vão do violeta ao menta e terminam em âmbar."""
     for i in range(n):
         t = i / (n - 1)
         x = x0 + (x1 - x0) * t
@@ -309,7 +309,10 @@ backdrop(40, 24)
 build_icon(loc=(-5.0, 0.35, 0.6), scale=2.05, rot=(10, -16, 0))
 white = principled('TextWhite', '#FFFFFF', rough=0.35, emit='#F4F1FF', emit_strength=0.55)
 muted = principled('TextMuted', MUTED, rough=0.6, emit=MUTED, emit_strength=0.8)
-text_obj('trilha', 3.1, (-2.2, 0.9, 0), white, font(), extrude=0.07)
+mint = principled('TextMint', MINT, rough=0.35, emit=MINT, emit_strength=0.9)
+word = text_obj('Stream', 2.3, (-2.2, 0.9, 0), white, font(), extrude=0.07)
+bpy.context.view_layer.update()
+text_obj('Flix', 2.3, (-2.2 + word.dimensions.x + 0.04, 0.9, 0), mint, font(), extrude=0.07)
 text_obj('seus cursos, seu ritmo.', 0.72, (-2.1, -0.95, 0), muted, font_regular(), extrude=0.0)
 trail(-2.0, 6.6, -2.35, 16)
 camera(16.0, 0.5, center=(0, 0))

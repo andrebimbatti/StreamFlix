@@ -1,17 +1,17 @@
-# Trilha — streaming de cursos local
+# StreamFlix — streaming de cursos local
 #
 # O container só enxerga as pastas montadas abaixo. Monte as unidades (ou pastas)
 # onde ficam seus cursos e liste-as em BROWSE_ROOTS no formato  rótulo=caminho-no-container.
-# Tudo é montado como somente leitura (:ro): a Trilha nunca altera seus arquivos.
+# Tudo é montado como somente leitura (:ro): o StreamFlix nunca altera seus arquivos.
 #
 # Dica: ajustes só do seu PC (outras unidades, HTTPS, porta 80) podem ir num
 # docker-compose.override.yml ao lado deste arquivo; ele já está no .gitignore.
 
 services:
-  trilha:
+  streamflix:
     build: .
-    image: trilha:latest
-    container_name: trilha
+    image: streamflix:latest
+    container_name: streamflix
     restart: unless-stopped
     ports:
       - "5000:5000"            # abra http://localhost:5000  (troque para "80:5000" para acessar sem porta)
@@ -30,14 +30,14 @@ services:
       # scripts/gerar-certificados.sh e descomente estas linhas, a porta 443 e o volume ./certs/public:
       # TLS_CERT: /certs/cert.pem
       # TLS_KEY: /certs/key.pem
-      # CA_CERT: /certs/trilha-ca.crt   # oferecido em http://<ip>/trilha-ca.crt para instalar no celular
+      # CA_CERT: /certs/streamflix-ca.crt   # oferecido em http://<ip>/streamflix-ca.crt para instalar no celular
       # HTTPS_REDIRECT: "false"         # mantém o http funcionando (para baixar o certificado)
     volumes:
-      - trilha-data:/data      # banco com perfis, progresso e cache de vídeos convertidos
+      - streamflix-data:/data      # banco com perfis, progresso e cache de vídeos convertidos
       - C:/:/host/c:ro
       - D:/:/host/d:ro
       # - ./certs/public:/certs:ro
       # Linux/macOS, por exemplo:  - /home/voce/Cursos:/host/cursos:ro
 
 volumes:
-  trilha-data:
+  streamflix-data:

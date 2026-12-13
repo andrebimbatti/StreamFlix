@@ -1,4 +1,13 @@
-// Trilha — front-end (JS puro, sem build)
+// StreamFlix — front-end (JS puro, sem build)
+
+// O projeto se chamava "Trilha": migra as preferências salvas (perfil, velocidade, legenda...).
+for (const k of Object.keys(localStorage)) {
+  if (k.startsWith('trilha.')) {
+    const nk = 'streamflix.' + k.slice(7);
+    if (localStorage.getItem(nk) == null) localStorage.setItem(nk, localStorage.getItem(k));
+    localStorage.removeItem(k);
+  }
+}
 
 // ---------- utilidades ----------
 const $ = (s, r = document) => r.querySelector(s);
@@ -195,7 +204,7 @@ function ask({ title, message, input, confirm = 'Confirmar', danger = false, che
 // ---------- estado e rotas ----------
 const state = {
   profiles: [],
-  profileId: Number(localStorage.getItem('trilha.profile')) || null,
+  profileId: Number(localStorage.getItem('streamflix.profile')) || null,
   cleanup: null,
   player: null,
   nav: 0,
@@ -208,7 +217,7 @@ async function loadProfiles() {
 
 function setProfile(id) {
   state.profileId = id;
-  localStorage.setItem('trilha.profile', String(id));
+  localStorage.setItem('streamflix.profile', String(id));
 }
 
 const routes = [
@@ -227,7 +236,7 @@ function updateChrome(hash) {
   chip.title = p ? `${p.name} — trocar perfil` : 'Escolher perfil';
   const onProfiles = hash.startsWith('#/perfis');
   $('#btn-add').classList.toggle('hidden', onProfiles);
-  $('#btn-install').classList.toggle('hidden', onProfiles || !install.event || !!localStorage.getItem('trilha.installDismissed'));
+  $('#btn-install').classList.toggle('hidden', onProfiles || !install.event || !!localStorage.getItem('streamflix.installDismissed'));
   chip.classList.toggle('hidden', onProfiles);
   document.querySelectorAll('.topnav a').forEach((a) => {
     const key = a.dataset.nav;
@@ -353,8 +362,8 @@ async function viewHome() {
         'div',
         { class: 'empty' },
         h('div', {}, h('img', { src: '/assets/icon-512.png', alt: '' })),
-        h('h1', {}, 'Sua trilha começa aqui'),
-        h('p', {}, 'Aponte uma pasta do seu computador com aulas em vídeo. A Trilha organiza tudo em módulos e lembra exatamente onde você parou.'),
+        h('h1', {}, 'Seus cursos começam aqui'),
+        h('p', {}, 'Aponte uma pasta do seu computador com aulas em vídeo. O StreamFlix organiza tudo em módulos e lembra exatamente onde você parou.'),
         h('button', { class: 'btn btn-primary btn-lg', type: 'button', onclick: () => openAddDialog() }, icon('plus'), 'Adicionar minha primeira pasta')
       )
     );
@@ -493,7 +502,7 @@ function courseActions(c, { onChange = rerender } = {}) {
     },
     {
       icon: 'trash',
-      label: 'Remover da Trilha',
+      label: 'Remover do StreamFlix',
       danger: true,
       run: async () => {
         const ok = await ask({
@@ -711,7 +720,7 @@ function materialChip(courseId, x, byFile) {
   return h('a', { class: 'chip', href: matUrl(courseId, x.file), target: '_blank', rel: 'noopener', title: x.file }, icon('file'), h('span', {}, x.name));
 }
 
-/** Abre um texto dentro da Trilha; linhas "Áudio: caminho.mp3" viram botões de tocar. */
+/** Abre um texto dentro do StreamFlix; linhas "Áudio: caminho.mp3" viram botões de tocar. */
 async function openText(courseId, x, byFile) {
   const box = h('div', { class: 'text-view' }, h('div', { class: 'muted' }, 'Carregando…'));
   const m = modal({ title: x.name.replace(TEXT_RE, ''), body: box, onclose: () => (matAudio.el.pause(), matAudio.btn?.classList.remove('playing')) });
@@ -792,9 +801,9 @@ async function viewPlayer(m) {
     { class: 'select', title: 'Velocidade', 'aria-label': 'Velocidade' },
     [0.75, 1, 1.25, 1.5, 1.75, 2, 2.5].map((v) => h('option', { value: v }, `${v}×`))
   );
-  speed.value = localStorage.getItem('trilha.speed') || '1';
+  speed.value = localStorage.getItem('streamflix.speed') || '1';
   const autoplay = h('input', { type: 'checkbox' });
-  autoplay.checked = localStorage.getItem('trilha.autoplay') !== '0';
+  autoplay.checked = localStorage.getItem('streamflix.autoplay') !== '0';
   const materialsBox = h('div');
   const plBody = h('div', { class: 'playlist-body' });
   const plHead = h('div', { class: 'playlist-head' });
@@ -872,7 +881,7 @@ async function viewPlayer(m) {
     const done = !!d.progress[l.file]?.completed;
     titleEl.textContent = l.title;
     moduleEl.textContent = `${l.module} · aula ${cur + 1} de ${lessons.length}`;
-    document.title = `${l.title} · Trilha`;
+    document.title = `${l.title} · StreamFlix`;
     doneBtn.classList.toggle('on', done);
     doneBtn.innerHTML = I.done + `<span>${done ? 'Concluída' : 'Marcar concluída'}</span>`;
     prevBtn.disabled = cur === 0;
@@ -912,7 +921,7 @@ async function viewPlayer(m) {
       video.src = `/media/${courseId}/video?f=${enc(l.file)}`;
       // Liga por padrão a legenda escolhida antes (ou a primeira); o botão CC do player troca/desliga.
       const subs = l.subs || [];
-      const pref = localStorage.getItem('trilha.sub');
+      const pref = localStorage.getItem('streamflix.sub');
       const pick = pref === 'off' ? -1 : Math.max(0, subs.findIndex((s) => s.label === pref));
       subs.forEach((s, k) => {
         const t = h('track', { kind: 'subtitles', label: s.label, srclang: s.lang || 'pt', src: `/media/${courseId}/sub?f=${enc(s.file)}` });
@@ -922,7 +931,7 @@ async function viewPlayer(m) {
       if (subs.length) {
         video.textTracks.onchange = () => {
           const on = [...video.textTracks].find((t) => t.mode === 'showing');
-          localStorage.setItem('trilha.sub', on ? on.label : 'off');
+          localStorage.setItem('streamflix.sub', on ? on.label : 'off');
         };
       }
       video.play().catch(() => {});
@@ -1042,9 +1051,9 @@ async function viewPlayer(m) {
   nextBtn.addEventListener('click', () => go(1));
   speed.addEventListener('change', () => {
     video.playbackRate = Number(speed.value);
-    localStorage.setItem('trilha.speed', speed.value);
+    localStorage.setItem('streamflix.speed', speed.value);
   });
-  autoplay.addEventListener('change', () => localStorage.setItem('trilha.autoplay', autoplay.checked ? '1' : '0'));
+  autoplay.addEventListener('change', () => localStorage.setItem('streamflix.autoplay', autoplay.checked ? '1' : '0'));
 
   const onKey = (e) => {
     if (e.target.closest('input, select, textarea, dialog') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1113,7 +1122,7 @@ async function viewPlayer(m) {
       video.pause();
       video.removeAttribute('src');
       video.load();
-      document.title = 'Trilha';
+      document.title = 'StreamFlix';
     },
   };
 }
@@ -1132,7 +1141,7 @@ async function viewSettings() {
     'section',
     { class: 'panel' },
     h('h2', {}, 'Perfis'),
-    h('p', {}, 'Cada perfil tem seu próprio progresso — bom para dividir a Trilha com a família.'),
+    h('p', {}, 'Cada perfil tem seu próprio progresso — bom para dividir o StreamFlix com a família.'),
     state.profiles.map((p) => {
       const name = h('input', { class: 'input', value: p.name, maxlength: 40, 'aria-label': 'Nome do perfil' });
       const save = async (body) => {
@@ -1170,7 +1179,7 @@ async function viewSettings() {
           onclick: async () => {
             if (!(await ask({ title: `Excluir "${p.name}"?`, message: 'O progresso desse perfil será apagado.', confirm: 'Excluir', danger: true }))) return;
             await api(`/api/profiles/${p.id}`, { method: 'DELETE' }).catch((e) => toast(e.message, 'err'));
-            if (p.id === state.profileId) localStorage.removeItem('trilha.profile');
+            if (p.id === state.profileId) localStorage.removeItem('streamflix.profile');
             await loadProfiles();
             rerender();
           },
@@ -1284,7 +1293,7 @@ async function viewSettings() {
     'section',
     { class: 'panel' },
     h('h2', {}, 'Unidades visíveis'),
-    h('p', {}, 'Onde a Trilha consegue procurar cursos. No Docker, cada unidade precisa estar montada no docker-compose.yml (veja o README).'),
+    h('p', {}, 'Onde o StreamFlix consegue procurar cursos. No Docker, cada unidade precisa estar montada no docker-compose.yml (veja o README).'),
     h(
       'div',
       { class: 'roots' },
@@ -1342,7 +1351,7 @@ function openAddDialog() {
     pathInput.value = r.path || '';
     upBtn.disabled = !r.path;
     asLib.disabled = asCourse.disabled = !r.path;
-    if (r.path) localStorage.setItem('trilha.lastPath', r.path);
+    if (r.path) localStorage.setItem('streamflix.lastPath', r.path);
 
     if (!r.path) {
       list.replaceChildren(
@@ -1360,7 +1369,7 @@ function openAddDialog() {
     list.replaceChildren(
       ...(r.dirs.length
         ? r.dirs.map((dir) =>
-            h('button', { class: 'fs-item', type: 'button', onclick: () => go(dir.path) }, h('span', { svg: I.folder, style: { display: 'inline-flex' } }), h('span', { class: 'name' }, dir.name), dir.registered ? h('span', { class: 'tag' }, 'na Trilha') : null)
+            h('button', { class: 'fs-item', type: 'button', onclick: () => go(dir.path) }, h('span', { svg: I.folder, style: { display: 'inline-flex' } }), h('span', { class: 'name' }, dir.name), dir.registered ? h('span', { class: 'tag' }, 'no StreamFlix') : null)
           )
         : [h('div', { class: 'fs-empty' }, 'Nenhuma subpasta aqui.')])
     );
@@ -1395,7 +1404,7 @@ function openAddDialog() {
   pathInput.addEventListener('keydown', (e) => e.key === 'Enter' && go(pathInput.value));
   asCourse.addEventListener('click', () => add('course'));
   asLib.addEventListener('click', () => add('library'));
-  go(localStorage.getItem('trilha.lastPath') || '');
+  go(localStorage.getItem('streamflix.lastPath') || '');
 }
 
 // ---------- instalar como app (PWA) ----------
@@ -1423,22 +1432,22 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   install.event = e;
-  if (!localStorage.getItem('trilha.installDismissed')) $('#btn-install').classList.remove('hidden');
+  if (!localStorage.getItem('streamflix.installDismissed')) $('#btn-install').classList.remove('hidden');
 });
 window.addEventListener('appinstalled', () => {
   install.event = null;
   $('#btn-install').classList.add('hidden');
-  toast('Trilha instalada! Procure o ícone na área de trabalho ou na tela inicial.', 'ok', 6000);
+  toast('StreamFlix instalado! Procure o ícone na área de trabalho ou na tela inicial.', 'ok', 6000);
 });
 $('#btn-install').addEventListener('click', async () => {
-  if (!(await install.prompt())) localStorage.setItem('trilha.installDismissed', '1');
+  if (!(await install.prompt())) localStorage.setItem('streamflix.installDismissed', '1');
 });
 
 function installPanel(info = {}) {
   const body = h('div', { class: 'grow' });
   const steps = (...items) => h('ol', {}, items.map((t) => h('li', {}, t)));
   if (install.standalone) {
-    body.append(h('div', { class: 'ok-text' }, '✓ Você está usando a Trilha instalada como aplicativo.'));
+    body.append(h('div', { class: 'ok-text' }, '✓ Você está usando o StreamFlix instalado como aplicativo.'));
   } else if (install.event) {
     body.append(
       h('p', { class: 'muted', style: { margin: '0 0 12px' } }, 'Abre em janela própria, com ícone na área de trabalho ou na tela inicial, como um app de streaming.'),
@@ -1447,26 +1456,26 @@ function installPanel(info = {}) {
   } else if (install.ios) {
     body.append(
       h('p', { class: 'muted', style: { margin: 0 } }, 'No iPhone/iPad, pelo Safari:'),
-      steps('Toque em Compartilhar (o quadrado com a seta para cima).', 'Escolha “Adicionar à Tela de Início”.', 'Confirme em “Adicionar”: o ícone da Trilha aparece junto dos seus apps.')
+      steps('Toque em Compartilhar (o quadrado com a seta para cima).', 'Escolha “Adicionar à Tela de Início”.', 'Confirme em “Adicionar”: o ícone do StreamFlix aparece junto dos seus apps.')
     );
   } else if (!window.isSecureContext && info.https) {
     const httpsUrl = `https://${location.hostname}/`;
     body.append(
-      h('p', { class: 'muted', style: { margin: 0 } }, 'Para instalar neste aparelho, use a versão segura (HTTPS) da Trilha. Na primeira vez:'),
+      h('p', { class: 'muted', style: { margin: 0 } }, 'Para instalar neste aparelho, use a versão segura (HTTPS) do StreamFlix. Na primeira vez:'),
       steps(
-        h('span', {}, 'Baixe o certificado da Trilha: ', h('a', { href: '/trilha-ca.crt', style: { color: 'var(--amber)', 'font-weight': 700 } }, 'trilha-ca.crt'), '.'),
+        h('span', {}, 'Baixe o certificado do StreamFlix: ', h('a', { href: '/streamflix-ca.crt', style: { color: 'var(--amber)', 'font-weight': 700 } }, 'streamflix-ca.crt'), '.'),
         'Android: Configurações → Segurança e privacidade → Mais configurações → Criptografia e credenciais → Instalar certificado → Certificado de CA → escolha o arquivo baixado.',
-        'iPhone: abra o arquivo, vá em Ajustes → Perfil Transferido → Instalar, e depois em Ajustes → Geral → Sobre → Ajustes de Confiança de Certificado → ative “Trilha”.',
+        'iPhone: abra o arquivo, vá em Ajustes → Perfil Transferido → Instalar, e depois em Ajustes → Geral → Sobre → Ajustes de Confiança de Certificado → ative “StreamFlix”.',
         h('span', {}, 'Abra ', h('a', { href: httpsUrl, style: { color: 'var(--amber)', 'font-weight': 700 } }, httpsUrl), ' e toque em Instalar app.')
       ),
-      h('p', { class: 'muted', style: { margin: '10px 0 0', 'font-size': '13px' } }, 'O certificado só vale para a Trilha na sua rede (os nomes e o IP configurados no PC). Ele não permite interceptar outros sites.')
+      h('p', { class: 'muted', style: { margin: '10px 0 0', 'font-size': '13px' } }, 'O certificado só vale para o StreamFlix na sua rede (os nomes e o IP configurados no PC). Ele não permite interceptar outros sites.')
     );
   } else if (!window.isSecureContext) {
     body.append(
       h('p', { class: 'muted', style: { margin: 0 } }, `Você está acessando por ${location.origin}. Celulares Android e navegadores de PC só oferecem a instalação em HTTPS (ou em localhost).`),
       steps(
         'No próprio PC: abra pelo endereço http://localhost e instale por lá.',
-        'No celular: acesse a Trilha por HTTPS. O README explica duas formas, com Tailscale ou com certificado local (mkcert).',
+        'No celular: acesse o StreamFlix por HTTPS (veja “HTTPS na rede de casa” no README). Sem HTTPS, use “Adicionar à tela inicial” do navegador.',
         'No Android também dá para usar o menu ⋮ → “Adicionar à tela inicial”, que cria um atalho.'
       )
     );
@@ -1474,7 +1483,7 @@ function installPanel(info = {}) {
     body.append(
       h('p', { class: 'muted', style: { margin: 0 } }, 'Se o botão de instalar não aparecer:'),
       steps(
-        'Chrome/Edge no PC: clique no ícone de instalar na barra de endereço (⊕) ou em Menu → “Instalar Trilha”.',
+        'Chrome/Edge no PC: clique no ícone de instalar na barra de endereço (⊕) ou em Menu → “Instalar StreamFlix”.',
         'Android: Menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”.',
         'Se você já instalou antes, ela aparece na lista de apps do sistema.'
       )

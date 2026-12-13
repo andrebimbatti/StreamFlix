@@ -5,7 +5,14 @@ import { DATA_DIR } from './config.js';
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
-export const db = new DatabaseSync(path.join(DATA_DIR, 'trilha.db'));
+const DB_FILE = path.join(DATA_DIR, 'streamflix.db');
+// O projeto se chamava "Trilha": reaproveita o banco antigo (perfis e progresso), se existir.
+const OLD_DB = path.join(DATA_DIR, 'trilha.db');
+if (!fs.existsSync(DB_FILE) && fs.existsSync(OLD_DB)) {
+  for (const sfx of ['', '-wal', '-shm']) if (fs.existsSync(OLD_DB + sfx)) fs.renameSync(OLD_DB + sfx, DB_FILE + sfx);
+}
+
+export const db = new DatabaseSync(DB_FILE);
 
 db.exec(`
   PRAGMA journal_mode = WAL;
