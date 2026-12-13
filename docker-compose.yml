@@ -1,0 +1,43 @@
+# Trilha — streaming de cursos local
+#
+# O container só enxerga as pastas montadas abaixo. Monte as unidades (ou pastas)
+# onde ficam seus cursos e liste-as em BROWSE_ROOTS no formato  rótulo=caminho-no-container.
+# Tudo é montado como somente leitura (:ro): a Trilha nunca altera seus arquivos.
+#
+# Dica: ajustes só do seu PC (outras unidades, HTTPS, porta 80) podem ir num
+# docker-compose.override.yml ao lado deste arquivo; ele já está no .gitignore.
+
+services:
+  trilha:
+    build: .
+    image: trilha:latest
+    container_name: trilha
+    restart: unless-stopped
+    ports:
+      - "5000:5000"            # abra http://localhost:5000  (troque para "80:5000" para acessar sem porta)
+      # - "443:5443"           # HTTPS (veja "Instalar como aplicativo" no README)
+    environment:
+      TZ: America/Sao_Paulo
+      # Windows (Docker Desktop): rótulos iguais às letras de unidade.
+      BROWSE_ROOTS: "C:=/host/c;D:=/host/d"
+      # Linux/macOS, por exemplo:  BROWSE_ROOTS: "Cursos=/host/cursos"
+      #
+      # Senha opcional (recomendado se abrir para a rede, ex.: assistir no celular/TV):
+      # AUTH_USER: voce
+      # AUTH_PASS: troque-esta-senha
+      #
+      # HTTPS na rede interna (permite instalar como app no celular). Gere os certificados com
+      # scripts/gerar-certificados.sh e descomente estas linhas, a porta 443 e o volume ./certs/public:
+      # TLS_CERT: /certs/cert.pem
+      # TLS_KEY: /certs/key.pem
+      # CA_CERT: /certs/trilha-ca.crt   # oferecido em http://<ip>/trilha-ca.crt para instalar no celular
+      # HTTPS_REDIRECT: "false"         # mantém o http funcionando (para baixar o certificado)
+    volumes:
+      - trilha-data:/data      # banco com perfis, progresso e cache de vídeos convertidos
+      - C:/:/host/c:ro
+      - D:/:/host/d:ro
+      # - ./certs/public:/certs:ro
+      # Linux/macOS, por exemplo:  - /home/voce/Cursos:/host/cursos:ro
+
+volumes:
+  trilha-data:

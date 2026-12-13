@@ -1,0 +1,15 @@
+node_modules/
+data/
+.env
+
+# anotações locais
+memoria/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+certs/
+
+# configuração pessoal do Docker Compose
+docker-compose.override.yml

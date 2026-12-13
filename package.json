@@ -1,0 +1,19 @@
+{
+  "name": "trilha",
+  "version": "1.0.0",
+  "description": "Trilha — seu streaming de cursos local. Aponte uma pasta do seu PC e assista suas aulas com progresso salvo.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "import-progress": "node --disable-warning=ExperimentalWarning scripts/import-progress.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "license": "MIT"
+}

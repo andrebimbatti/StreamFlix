@@ -1,0 +1,9 @@
+node_modules
+data
+docs
+memoria
+.git
+*.md
+.env
+certs
+docker-compose.override.yml

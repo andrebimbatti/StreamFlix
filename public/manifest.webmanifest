@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "Trilha — seus cursos, seu ritmo",
+  "short_name": "Trilha",
+  "description": "Seu streaming de cursos local: aulas organizadas em módulos e progresso salvo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0A14",
+  "theme_color": "#0B0A14",
+  "categories": ["education", "entertainment"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/logo-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "/assets/screens/wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Seus cursos e o que continuar assistindo" },
+    { "src": "/assets/screens/narrow.jpg", "sizes": "520x1039", "type": "image/jpeg", "form_factor": "narrow", "label": "Trilha no celular" }
+  ],
+  "shortcuts": [
+    { "name": "Ajustes", "url": "/#/ajustes", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
