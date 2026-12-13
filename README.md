@@ -120,11 +120,14 @@ A Trilha é um PWA: dá para instalar e abrir como um app, sem barra do navegado
 |------|------|
 | **PC (Chrome/Edge)** | Abra `http://localhost:5000` e clique em **Instalar app** no topo ou no ícone ⊕ da barra de endereço. |
 | **iPhone/iPad (Safari)** | Compartilhar → **Adicionar à Tela de Início**. Funciona até sem HTTPS. |
-| **Android (Chrome)** | Menu ⋮ → **Instalar app**. Exige **HTTPS** (veja abaixo). |
+| **Android (Chrome)** | Menu ⋮ → **Instalar app**. Exige **HTTPS** (opcional, veja abaixo); sem ele, use **Adicionar à tela inicial** ou simplesmente o navegador. |
 
 O passo a passo também aparece em **Ajustes → Instalar como aplicativo**.
 
-### HTTPS na rede de casa (para instalar no Android)
+### HTTPS na rede de casa (opcional, só para instalar no Android)
+
+> **Não é obrigatório.** A Trilha funciona normalmente no celular sem nada disso: basta abrir no navegador o IP do seu PC com a porta do app, por exemplo **`http://192.168.0.10:5000`**, na mesma rede Wi-Fi. Você assiste, salva progresso e usa tudo igual.
+> O HTTPS só serve para aparecer a opção **Instalar app** no Android (ícone na tela inicial e janela própria). Se quiser só um atalho, o menu ⋮ → **Adicionar à tela inicial** do Chrome também funciona sem HTTPS (abre como uma aba do navegador).
 
 Os navegadores só permitem instalar apps a partir de `https://` ou `localhost`. Pelo IP da rede (`http://192.168.x.x`) o Android não oferece a instalação. A solução é criar uma pequena autoridade certificadora (CA) só sua:
 
